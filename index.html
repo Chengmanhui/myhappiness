@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的快樂指數日記 ✨</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff9e6 0%, #ffeef2 45%, #e8f8ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #ff6b6b;
+      --sunny: #ffb703;
+      --mint: #10b981;
+      --sky: #0ea5e9;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --shadow: 0 10px 30px -8px rgba(255, 107, 107, 0.18), 0 4px 12px -4px rgba(14, 165, 233, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(125deg, #ff7e5f 0%, #feb47b 35%, #ffcf48 70%, #4ecdc4 100%);
+      border-radius: 26px;
+      padding: 22px 20px;
+      color: #fff;
+      box-shadow: 0 14px 32px -10px rgba(255, 126, 95, 0.45);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.96;
+      font-weight: 500;
+    }
+
+    .quote-pill {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Score Preview */
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #fde68a;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .score-banner-left {
+      flex: 1;
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-mood-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #78350f;
+      margin-top: 4px;
+    }
+
+    .score-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b6b, #ffb703);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -4px rgba(255, 107, 107, 0.45);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.35s ease;
+    }
+
+    .score-circle strong {
+      font-size: 1.75rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score-circle span {
+      font-size: 0.72rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    /* Form Controls */
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="date"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Sliders */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .slider-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-box {
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .slider-box.past {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    .slider-box.present {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .slider-box.short {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .slider-box.long {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .slider-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weight-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      font-weight: 800;
+      color: #374151;
+    }
+
+    .num-input {
+      width: 64px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #d1d5db;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      appearance: none;
+      background: rgba(0, 0, 0, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .past input[type="range"]::-webkit-slider-thumb { border-color: var(--violet); }
+    .present input[type="range"]::-webkit-slider-thumb { border-color: var(--mint); }
+    .short input[type="range"]::-webkit-slider-thumb { border-color: var(--sky); }
+    .long input[type="range"]::-webkit-slider-thumb { border-color: var(--pink); }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 180px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff9f1c 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(255, 107, 107, 0.55);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-soft {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-sky {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger-soft {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #f3f4f6;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-pill .val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff6b6b, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Chart Area */
+    .chart-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip-toggle {
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      color: #4b5563;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip-toggle.active {
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.5);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      border-radius: 18px;
+      border: 1.5px solid #f1f5f9;
+      padding: 10px 6px 6px;
+      overflow: hidden;
+    }
+
+    #chartSvg {
+      width: 100%;
+      height: 290px;
+      display: block;
+      touch-action: none;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chart-detail-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #bae6fd;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .chart-detail-box.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1.5px solid #f3f4f6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.2s;
+    }
+
+    .history-item:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-date {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+    }
+
+    .history-score-badge {
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b6b, #ffb703);
+    }
+
+    .history-subscores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .sub-pill {
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .history-note {
+      font-size: 0.9rem;
+      color: #374151;
+      background: #f9fafb;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border-left: 4px solid var(--sunny);
+      word-break: break-word;
+    }
+
+    .history-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1f2937;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .modal-box p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+    }
+
+    .zoom-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 5px 10px;
+      border-radius: 999px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .chart-wrap {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chart-wrap.can-pan {
+      cursor: grab;
+    }
+
+    .chart-wrap.is-panning {
+      cursor: grabbing;
+    }
+
+    .card.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      margin: 0;
+      border-radius: 0;
+      z-index: 950;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff7ed 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      overflow-y: auto;
+    }
+
+    .card.is-fullscreen .chart-wrap {
+      flex: 1;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.is-fullscreen.rotated-landscape {
+      top: 50%;
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      width: 100dvh;
+      height: 100vw;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+    }
+
+    .card.is-fullscreen #chartSvg {
+      flex: 1;
+      height: 100%;
+      min-height: 220px;
+    }
+
+    .chart-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🌈 我的快樂指數日記</h1>
+          <p>記錄每一刻嘅滿足感，睇住自己跨年度向快樂進發！</p>
+        </div>
+      </div>
+      <div class="quote-pill" id="dailyQuote">
+        <span>✨</span>
+        <span id="dailyQuoteText">今日無論發生咩事，記住搵一件值得欣賞嘅小事獎勵自己！</span>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-strip" aria-label="統計摘要">
+      <div class="stat-pill">
+        <div class="val" id="statLatest">--</div>
+        <div class="lbl">最新快樂指數</div>
+      </div>
+      <div class="stat-pill">
+        <div class="val" id="statAvg">--</div>
+        <div class="lbl">歷史平均分</div>
+      </div>
+      <div class="stat-pill">
+        <div class="val" id="statCount">0</div>
+        <div class="lbl">累積記錄次數</div>
+      </div>
+    </section>
+
+    <!-- Input Card -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="formHeading">📝 記錄今日快樂指數</h2>
+        <button type="button" class="btn btn-soft" id="cancelEditBtn" style="display:none;">取消編輯</button>
+      </div>
+
+      <div class="score-banner" id="scoreBanner">
+        <div class="score-banner-left">
+          <div class="score-label">即時加權快樂指數 (滿分 100)</div>
+          <div class="score-mood-text" id="scoreMoodText">心境平穩，向陽前行 ☀️</div>
+        </div>
+        <div class="score-circle" id="scoreCircle">
+          <strong id="liveScore">75.0</strong>
+          <span>/ 100 分</span>
+        </div>
+      </div>
+
+      <form id="happinessForm">
+        <div class="form-row">
+          <label class="form-label" for="entryDate">
+            <span>📅 日期</span>
+            <button type="button" class="btn btn-sky" id="todayBtn" style="padding:4px 10px;font-size:0.76rem;">設為今日</button>
+          </label>
+          <input type="date" id="entryDate" required />
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-box past">
+            <div class="slider-head">
+              <span class="slider-title">🕰️ 過去 <span class="weight-badge">20%</span></span>
+              <input type="number" class="num-input" id="numPast" min="0" max="100" value="75" aria-label="過去滿意度分數" />
+            </div>
+            <input type="range" id="rangePast" min="0" max="100" value="75" aria-label="過去滿意度滑桿" />
+          </div>
+
+          <div class="slider-box present">
+            <div class="slider-head">
+              <span class="slider-title">🌟 現在 <span class="weight-badge">30%</span></span>
+              <input type="number" class="num-input" id="numPresent" min="0" max="100" value="75" aria-label="現在滿意度分數" />
+            </div>
+            <input type="range" id="rangePresent" min="0" max="100" value="75" aria-label="現在滿意度滑桿" />
+          </div>
+
+          <div class="slider-box short">
+            <div class="slider-head">
+              <span class="slider-title">🚀 短期 (1年內) <span class="weight-badge">25%</span></span>
+              <input type="number" class="num-input" id="numShort" min="0" max="100" value="75" aria-label="短期滿意度分數" />
+            </div>
+            <input type="range" id="rangeShort" min="0" max="100" value="75" aria-label="短期滿意度滑桿" />
+          </div>
+
+          <div class="slider-box long">
+            <div class="slider-head">
+              <span class="slider-title">🌈 中長期 未來 <span class="weight-badge">25%</span></span>
+              <input type="number" class="num-input" id="numLong" min="0" max="100" value="75" aria-label="中長期未來滿意度分數" />
+            </div>
+            <input type="range" id="rangeLong" min="0" max="100" value="75" aria-label="中長期未來滿意度滑桿" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="entryNote">
+            <span>🗒️ 當日事件備註 (發生咗咩開心事或重要時刻？)</span>
+          </label>
+          <textarea id="entryNote" placeholder="例如：同朋友食咗頓好味嘅晚飯、完成咗一個大目標、去咗行山睇日落..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">✨ 儲存快樂記錄</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Chart Card -->
+    <section class="card" id="chartCard">
+      <div class="card-header">
+        <h2 class="card-title">📈 跨年度按比例快樂折線圖</h2>
+        <div class="chart-controls">
+          <button type="button" class="chip-toggle active" id="toggleSubLinesBtn">顯示四個時期分線</button>
+          <button type="button" class="chip-toggle" id="zoomOutBtn" title="縮小">－ 縮小</button>
+          <span class="zoom-badge" id="zoomBadge">1.0x</span>
+          <button type="button" class="chip-toggle" id="zoomInBtn" title="放大">＋ 放大</button>
+          <button type="button" class="chip-toggle" id="zoomResetBtn" style="display:none;">重設</button>
+          <button type="button" class="chip-toggle" id="fullscreenBtn">⛶ 全螢幕打橫</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="chartSvg" viewBox="0 0 760 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="跨年度按比例快樂指數折線圖"></svg>
+      </div>
+      <div class="chart-hint" id="chartHint">提示：可用「＋／－」或雙指縮放，放大後可左右拖曳睇唔同年份</div>
+
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#ff6b6b;"></span>總快樂指數</span>
+        <span class="legend-item sub-legend"><span class="legend-dot" style="background:#8b5cf6;"></span>過去(20%)</span>
+        <span class="legend-item sub-legend"><span class="legend-dot" style="background:#10b981;"></span>現在(30%)</span>
+        <span class="legend-item sub-legend"><span class="legend-dot" style="background:#0ea5e9;"></span>短期(25%)</span>
+        <span class="legend-item sub-legend"><span class="legend-dot" style="background:#ec4899;"></span>中長期(25%)</span>
+      </div>
+
+      <div class="chart-detail-box" id="chartDetailBox"></div>
+    </section>
+
+    <!-- History Card -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🗂️ 快樂足跡記錄</h2>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sky" id="exportJsonBtn">匯出備份</button>
+          <button type="button" class="btn btn-sky" id="importJsonBtn">匯入備份</button>
+          <button type="button" class="btn btn-soft" id="loadSampleBtn">載入範例</button>
+          <button type="button" class="btn btn-danger-soft" id="clearAllBtn">清空</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle">確認操作</h3>
+      <p id="modalMessage">確定要執行此操作嗎？</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" id="modalCancelBtn">取消</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn" style="min-width:90px;flex:0;">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "happiness_index_records_v1";
+      const INIT_KEY = "happiness_index_initialized_v1";
+
+      const UPLIFTING_QUOTES = [
+        "快樂唔係等所有事都完美，而係喺平凡一日裡面搵到閃閃發光嘅時刻 ✨",
+        "每一個微細嘅進步，都值得你為自己拍拍手 👏",
+        "將焦點放喺你可以改變同珍惜嘅事上面，陽光自然會照入嚟 ☀️",
+        "你比自己想像中更有力量，未來正慢慢向你展開美好嘅可能 🌈",
+        "今日嘅微笑，係送俾明日自己最好嘅禮物 💛"
+      ];
+
+      const SAMPLE_RECORDS = [
+        {
+          id: "sample_1",
+          date: "2024-03-18",
+          past: 62,
+          present: 68,
+          short: 70,
+          long: 74,
+          note: "[範例] 開始養成每星期行山同寫日記嘅習慣，感覺生活多返啲節奏。",
+          isSample: true
+        },
+        {
+          id: "sample_2",
+          date: "2024-11-05",
+          past: 70,
+          present: 78,
+          short: 80,
+          long: 82,
+          note: "[範例] 同家人去咗一趟輕鬆短途旅行，叉足電！",
+          isSample: true
+        },
+        {
+          id: "sample_3",
+          date: "2025-06-22",
+          past: 75,
+          present: 72,
+          short: 84,
+          long: 86,
+          note: "[範例] 工作上遇到新挑戰，雖然忙但學到好多新技能。",
+          isSample: true
+        },
+        {
+          id: "sample_4",
+          date: "2026-04-10",
+          past: 80,
+          present: 88,
+          short: 90,
+          long: 92,
+          note: "[範例] 完成咗一直想做嘅個人計劃，對未來充滿期待！",
+          isSample: true
+        }
+      ];
+
+      // State
+      let records = [];
+      let editingId = null;
+      let showSubLines = true;
+      let selectedChartId = null;
+      let pendingModalAction = null;
+      let chartZoom = 1;
+      let chartPanRatio = 0;
+      let isChartFullscreen = false;
+
+      // DOM elements
+      const entryDate = document.getElementById("entryDate");
+      const entryNote = document.getElementById("entryNote");
+      const formHeading = document.getElementById("formHeading");
+      const submitBtn = document.getElementById("submitBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      const todayBtn = document.getElementById("todayBtn");
+      const happinessForm = document.getElementById("happinessForm");
+      const liveScoreEl = document.getElementById("liveScore");
+      const scoreMoodText = document.getElementById("scoreMoodText");
+      const scoreBanner = document.getElementById("scoreBanner");
+      const scoreCircle = document.getElementById("scoreCircle");
+      const chartCard = document.getElementById("chartCard");
+      const chartWrap = document.getElementById("chartWrap");
+      const chartSvg = document.getElementById("chartSvg");
+      const chartDetailBox = document.getElementById("chartDetailBox");
+      const toggleSubLinesBtn = document.getElementById("toggleSubLinesBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+      const zoomBadge = document.getElementById("zoomBadge");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const historyList = document.getElementById("historyList");
+      const statLatest = document.getElementById("statLatest");
+      const statAvg = document.getElementById("statAvg");
+      const statCount = document.getElementById("statCount");
+      const exportJsonBtn = document.getElementById("exportJsonBtn");
+      const importJsonBtn = document.getElementById("importJsonBtn");
+      const importFileInput = document.getElementById("importFileInput");
+      const loadSampleBtn = document.getElementById("loadSampleBtn");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+      const confirmModal = document.getElementById("confirmModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalMessage = document.getElementById("modalMessage");
+      const modalCancelBtn = document.getElementById("modalCancelBtn");
+      const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+      const toastEl = document.getElementById("toast");
+      const dailyQuoteText = document.getElementById("dailyQuoteText");
+
+      const fields = [
+        { key: "past", range: document.getElementById("rangePast"), num: document.getElementById("numPast") },
+        { key: "present", range: document.getElementById("rangePresent"), num: document.getElementById("numPresent") },
+        { key: "short", range: document.getElementById("rangeShort"), num: document.getElementById("numShort") },
+        { key: "long", range: document.getElementById("rangeLong"), num: document.getElementById("numLong") }
+      ];
+
+      function getLocalTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function calcWeightedScore(r) {
+        const past = Number(r.past) || 0;
+        const present = Number(r.present) || 0;
+        const short = Number(r.short) || 0;
+        const long = Number(r.long) || 0;
+        return Math.round((past * 0.20 + present * 0.30 + short * 0.25 + long * 0.25) * 10) / 10;
+      }
+
+      function getMoodFeedback(score) {
+        if (score >= 85) {
+          return {
+            text: "光芒四射！好好享受同記低呢份喜悅 🌟",
+            bannerBg: "linear-gradient(135deg, #ecfdf5 0%, #fef9c3 100%)",
+            bannerBorder: "#6ee7b7",
+            circleBg: "linear-gradient(135deg, #10b981, #ffb703)"
+          };
+        }
+        if (score >= 70) {
+          return {
+            text: "充滿正能量，正穩步向更開心嘅方向前進 ☀️",
+            bannerBg: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
+            bannerBorder: "#fde68a",
+            circleBg: "linear-gradient(135deg, #ff6b6b, #ffb703)"
+          };
+        }
+        if (score >= 50) {
+          return {
+            text: "生活有起有落好正常，俾自己多啲鼓勵同空間 💛",
+            bannerBg: "linear-gradient(135deg, #eff6ff 0%, #fef3c7 100%)",
+            bannerBorder: "#bfdbfe",
+            circleBg: "linear-gradient(135deg, #0ea5e9, #ffb703)"
+          };
+        }
+        return {
+          text: "辛苦你喇！深呼吸一下，搵個信任嘅人傾訴或者休息下 🌈",
+          bannerBg: "linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%)",
+          bannerBorder: "#fbcfe8",
+          circleBg: "linear-gradient(135deg, #8b5cf6, #ec4899)"
+        };
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function safeLoad() {
+        try {
+          const initialized = localStorage.getItem(INIT_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!initialized && !raw) {
+            records = SAMPLE_RECORDS.map(item => ({ ...item }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            localStorage.setItem(INIT_KEY, "1");
+          } else if (raw) {
+            const parsed = JSON.parse(raw);
+            records = Array.isArray(parsed) ? parsed : [];
+          } else {
+            records = [];
+          }
+        } catch (e) {
+          records = SAMPLE_RECORDS.map(item => ({ ...item }));
+        }
+      }
+
+      function safeSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          localStorage.setItem(INIT_KEY, "1");
+        } catch (e) {
+          showToast("⚠️ 瀏覽器儲存空間受限，暫時未能寫入本地記錄");
+        }
+      }
+
+      function sortRecordsChronologically(list) {
+        return [...list].sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return String(a.id).localeCompare(String(b.id));
+        });
+      }
+
+      function updateLivePreview() {
+        const current = {
+          past: clampScore(fields[0].num.value),
+          present: clampScore(fields[1].num.value),
+          short: clampScore(fields[2].num.value),
+          long: clampScore(fields[3].num.value)
+        };
+        const total = calcWeightedScore(current);
+        liveScoreEl.textContent = total.toFixed(1);
+        const fb = getMoodFeedback(total);
+        scoreMoodText.textContent = fb.text;
+        scoreBanner.style.background = fb.bannerBg;
+        scoreBanner.style.borderColor = fb.bannerBorder;
+        scoreCircle.style.background = fb.circleBg;
+      }
+
+      function clampScore(v) {
+        const n = Number(v);
+        if (Number.isNaN(n)) return 0;
+        return Math.max(0, Math.min(100, Math.round(n)));
+      }
+
+      fields.forEach(f => {
+        f.range.addEventListener("input", () => {
+          f.num.value = f.range.value;
+          updateLivePreview();
+        });
+        f.num.addEventListener("input", () => {
+          const val = clampScore(f.num.value);
+          f.range.value = val;
+          updateLivePreview();
+        });
+        f.num.addEventListener("blur", () => {
+          const val = clampScore(f.num.value);
+          f.num.value = val;
+          f.range.value = val;
+          updateLivePreview();
+        });
+      });
+
+      todayBtn.addEventListener("click", () => {
+        entryDate.value = getLocalTodayStr();
+      });
+
+      function resetForm() {
+        editingId = null;
+        formHeading.textContent = "📝 記錄今日快樂指數";
+        submitBtn.textContent = "✨ 儲存快樂記錄";
+        cancelEditBtn.style.display = "none";
+        entryDate.value = getLocalTodayStr();
+        fields.forEach(f => {
+          f.range.value = 75;
+          f.num.value = 75;
+        });
+        entryNote.value = "";
+        updateLivePreview();
+      }
+
+      cancelEditBtn.addEventListener("click", resetForm);
+
+      happinessForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dateVal = entryDate.value;
+        if (!dateVal) {
+          showToast("請先選擇日期");
+          return;
+        }
+        const entry = {
+          id: editingId || ("rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          date: dateVal,
+          past: clampScore(fields[0].num.value),
+          present: clampScore(fields[1].num.value),
+          short: clampScore(fields[2].num.value),
+          long: clampScore(fields[3].num.value),
+          note: entryNote.value.trim(),
+          isSample: false
+        };
+
+        if (editingId) {
+          const idx = records.findIndex(r => r.id === editingId);
+          if (idx !== -1) records[idx] = entry;
+          showToast("✅ 已更新快樂記錄！");
+        } else {
+          records.push(entry);
+          const score = calcWeightedScore(entry);
+          if (score >= 70) launchConfetti();
+          showToast("🎉 已儲存快樂指數：" + score.toFixed(1) + " 分！");
+        }
+
+        selectedChartId = entry.id;
+        safeSave();
+        resetForm();
+        renderAll();
+      });
+
+      // Render stats
+      function renderStats() {
+        const sorted = sortRecordsChronologically(records);
+        statCount.textContent = String(sorted.length);
+        if (sorted.length === 0) {
+          statLatest.textContent = "--";
+          statAvg.textContent = "--";
+          return;
+        }
+        const scores = sorted.map(calcWeightedScore);
+        const latest = scores[scores.length - 1];
+        const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+        statLatest.textContent = latest.toFixed(1);
+        statAvg.textContent = avg.toFixed(1);
+      }
+
+      // Proportional Cross-Year SVG Chart
+      function parseDateUTC(dateStr) {
+        const parts = dateStr.split("-").map(Number);
+        return Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      }
+
+      function updateZoomUI() {
+        zoomBadge.textContent = chartZoom.toFixed(1) + "x";
+        zoomResetBtn.style.display = chartZoom > 1 ? "inline-flex" : "none";
+        chartWrap.classList.toggle("can-pan", chartZoom > 1);
+      }
+
+      function setZoom(nextZoom, anchorRatio) {
+        const clamped = Math.max(1, Math.min(12, Math.round(nextZoom * 10) / 10));
+        const anchor = typeof anchorRatio === "number" ? anchorRatio : 0.5;
+        const oldWindow = 1 / chartZoom;
+        const newWindow = 1 / clamped;
+        const centerFrac = chartPanRatio + anchor * oldWindow;
+        chartZoom = clamped;
+        chartPanRatio = Math.max(0, Math.min(1 - newWindow, centerFrac - anchor * newWindow));
+        updateZoomUI();
+        renderChart();
+      }
+
+      function renderChart() {
+        const sorted = sortRecordsChronologically(records);
+        const rotated = isChartFullscreen && window.innerHeight > window.innerWidth;
+        chartCard.classList.toggle("rotated-landscape", rotated);
+        const rect = chartWrap.getBoundingClientRect();
+        const logicalW = rotated ? rect.height : rect.width;
+        const logicalH = rotated ? rect.width : rect.height;
+        const W = Math.max(320, Math.round(logicalW > 40 ? logicalW - 12 : 760));
+        const H = isChartFullscreen
+          ? Math.max(220, Math.round(logicalH > 60 ? logicalH - 16 : 360))
+          : 290;
+        chartSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        if (!isChartFullscreen) {
+          chartSvg.style.height = "290px";
+        } else {
+          chartSvg.style.height = H + "px";
+        }
+
+        const padL = 40;
+        const padR = 20;
+        const padT = 26;
+        const padB = 44;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const legendItems = document.querySelectorAll(".sub-legend");
+        legendItems.forEach(el => {
+          el.style.display = showSubLines ? "inline-flex" : "none";
+        });
+
+        updateZoomUI();
+
+        if (sorted.length === 0) {
+          chartSvg.innerHTML = `
+            <text x="${W / 2}" y="${H / 2 - 8}" text-anchor="middle" fill="#6b7280" font-size="16" font-weight="700">未有快樂記錄</text>
+            <text x="${W / 2}" y="${H / 2 + 18}" text-anchor="middle" fill="#9ca3af" font-size="13">喺上面輸入第一筆資料，就會畫出跨年度按比例折線圖 ✨</text>
+          `;
+          chartDetailBox.classList.remove("visible");
+          return;
+        }
+
+        const times = sorted.map(r => parseDateUTC(r.date));
+        let fullMinT = Math.min(...times);
+        let fullMaxT = Math.max(...times);
+        if (fullMaxT === fullMinT) {
+          const oneDay = 86400000;
+          fullMinT -= 15 * oneDay;
+          fullMaxT += 15 * oneDay;
+        } else {
+          const padTMs = (fullMaxT - fullMinT) * 0.03;
+          fullMinT -= padTMs;
+          fullMaxT += padTMs;
+        }
+
+        const fullSpan = fullMaxT - fullMinT;
+        const visibleSpan = fullSpan / chartZoom;
+        const maxPan = Math.max(0, 1 - 1 / chartZoom);
+        chartPanRatio = Math.max(0, Math.min(maxPan, chartPanRatio));
+        const minT = fullMinT + chartPanRatio * fullSpan;
+        const maxT = minT + visibleSpan;
+
+        function xPos(t) {
+          return padL + ((t - minT) / (maxT - minT)) * plotW;
+        }
+
+        function yPos(score) {
+          return padT + plotH - (score / 100) * plotH;
+        }
+
+        let svgParts = [];
+        svgParts.push(`
+          <defs>
+            <clipPath id="plotClip">
+              <rect x="${padL - 12}" y="${padT - 18}" width="${plotW + 24}" height="${plotH + 30}" />
+            </clipPath>
+            <linearGradient id="totalAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#ffb703" stop-opacity="0.02" />
+            </linearGradient>
+            <linearGradient id="totalLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff6b6b" />
+              <stop offset="50%" stop-color="#ff9f1c" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+        `);
+
+        // Horizontal Y grid (0, 25, 50, 75, 100)
+        [0, 25, 50, 75, 100].forEach(val => {
+          const y = yPos(val);
+          svgParts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="${val === 0 ? "none" : "4 4"}" />`);
+          svgParts.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#9ca3af" font-size="11" font-weight="700">${val}</text>`);
+        });
+
+        // Proportional Cross-Year Dividers & Smart X-axis Labels
+        const minDateObj = new Date(minT);
+        const maxDateObj = new Date(maxT);
+        const minYear = minDateObj.getUTCFullYear();
+        const maxYear = maxDateObj.getUTCFullYear();
+        const spanDays = (maxT - minT) / 86400000;
+
+        if (maxYear > minYear) {
+          for (let yr = minYear + 1; yr <= maxYear; yr++) {
+            const jan1 = Date.UTC(yr, 0, 1);
+            const x = xPos(jan1);
+            if (x >= padL && x <= W - padR) {
+              svgParts.push(`<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />`);
+              svgParts.push(`<text x="${x + 4}" y="${padT + 12}" fill="#64748b" font-size="11" font-weight="800">${yr}年</text>`);
+            }
+          }
+        }
+
+        // X-axis proportional date ticks (avoid overlapping)
+        const tickCount = Math.min(6, Math.max(2, Math.floor(plotW / 95)));
+        let lastLabelX = -999;
+        for (let i = 0; i <= tickCount; i++) {
+          const t = minT + (i / tickCount) * (maxT - minT);
+          const x = xPos(t);
+          if (x - lastLabelX < 75 && i !== tickCount) continue;
+          const d = new Date(t);
+          const label = spanDays > 400
+            ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}`
+            : spanDays > 60
+              ? `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`
+              : `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+          svgParts.push(`<line x1="${x}" y1="${H - padB}" x2="${x}" y2="${H - padB + 5}" stroke="#cbd5e1" stroke-width="1.5" />`);
+          svgParts.push(`<text x="${x}" y="${H - padB + 20}" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="700">${label}</text>`);
+          lastLabelX = x;
+        }
+
+        // Build coordinates
+        const points = sorted.map(r => {
+          const t = parseDateUTC(r.date);
+          return {
+            r,
+            x: xPos(t),
+            yTotal: yPos(calcWeightedScore(r)),
+            yPast: yPos(r.past),
+            yPresent: yPos(r.present),
+            yShort: yPos(r.short),
+            yLong: yPos(r.long),
+            score: calcWeightedScore(r)
+          };
+        });
+
+        // Clipped plot group
+        svgParts.push(`<g clip-path="url(#plotClip)">`);
+
+        // Sub-lines if enabled
+        if (showSubLines && points.length > 1) {
+          const subDefs = [
+            { prop: "yPast", color: "#8b5cf6" },
+            { prop: "yPresent", color: "#10b981" },
+            { prop: "yShort", color: "#0ea5e9" },
+            { prop: "yLong", color: "#ec4899" }
+          ];
+          subDefs.forEach(sd => {
+            const pathD = points.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p[sd.prop].toFixed(1)}`).join(" ");
+            svgParts.push(`<path d="${pathD}" fill="none" stroke="${sd.color}" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4 3" />`);
+          });
+        }
+
+        // Total area & line
+        if (points.length > 1) {
+          const lineD = points.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.yTotal.toFixed(1)}`).join(" ");
+          const areaD = `${lineD} L ${points[points.length - 1].x.toFixed(1)} ${yPos(0).toFixed(1)} L ${points[0].x.toFixed(1)} ${yPos(0).toFixed(1)} Z`;
+          svgParts.push(`<path d="${areaD}" fill="url(#totalAreaGrad)" />`);
+          svgParts.push(`<path d="${lineD}" fill="none" stroke="url(#totalLineGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />`);
+        }
+
+        // Data points (skip overlapping score labels if too close)
+        let lastTextX = -999;
+        points.forEach(p => {
+          const isSelected = p.r.id === selectedChartId;
+          const fill = p.score >= 85 ? "#10b981" : p.score >= 70 ? "#ff6b6b" : p.score >= 50 ? "#0ea5e9" : "#8b5cf6";
+          const showLabel = isSelected || (p.x - lastTextX >= 34);
+          if (showLabel) lastTextX = p.x;
+          svgParts.push(`
+            <g class="chart-node" data-id="${p.r.id}" style="cursor:pointer;">
+              <circle cx="${p.x.toFixed(1)}" cy="${p.yTotal.toFixed(1)}" r="${isSelected ? 13 : 8}" fill="${fill}" fill-opacity="0.22" />
+              <circle cx="${p.x.toFixed(1)}" cy="${p.yTotal.toFixed(1)}" r="${isSelected ? 7.5 : 5.5}" fill="${fill}" stroke="#fff" stroke-width="2.5" />
+              ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${Math.max(padT + 10, p.yTotal - 11).toFixed(1)}" text-anchor="middle" fill="#1f2937" font-size="11" font-weight="800">${p.score.toFixed(1)}</text>` : ""}
+            </g>
+          `);
+        });
+
+        svgParts.push(`</g>`);
+        chartSvg.innerHTML = svgParts.join("");
+
+        // Show detail box for selected point (or latest by default)
+        const activeRecord = sorted.find(r => r.id === selectedChartId) || sorted[sorted.length - 1];
+        if (activeRecord) {
+          showChartDetail(activeRecord);
+        }
+      }
+
+      function showChartDetail(r) {
+        const score = calcWeightedScore(r);
+        chartDetailBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong>📅 ${escapeHtml(r.date)} ${r.isSample ? '<span class="sample-tag">範例</span>' : ""}</strong>
+            <span style="font-weight:900;color:#ff6b6b;font-size:1rem;">總快樂指數：${score.toFixed(1)} 分</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+            <span style="color:#7c3aed;">過去(20%): ${r.past}</span>
+            <span style="color:#059669;">現在(30%): ${r.present}</span>
+            <span style="color:#0284c7;">短期(25%): ${r.short}</span>
+            <span style="color:#db2777;">中長期(25%): ${r.long}</span>
+          </div>
+          <div style="color:#374151;">🗒️ ${r.note ? escapeHtml(r.note) : '<span style="color:#9ca3af;">當日未有填寫事件備註</span>'}</div>
+        `;
+        chartDetailBox.classList.add("visible");
+      }
+
+      chartSvg.addEventListener("click", (e) => {
+        const node = e.target.closest(".chart-node");
+        if (!node) return;
+        selectedChartId = node.getAttribute("data-id");
+        renderChart();
+      });
+
+      toggleSubLinesBtn.addEventListener("click", () => {
+        showSubLines = !showSubLines;
+        toggleSubLinesBtn.classList.toggle("active", showSubLines);
+        renderChart();
+      });
+
+      zoomInBtn.addEventListener("click", () => setZoom(chartZoom * 1.6));
+      zoomOutBtn.addEventListener("click", () => setZoom(chartZoom / 1.6));
+      zoomResetBtn.addEventListener("click", () => {
+        chartZoom = 1;
+        chartPanRatio = 0;
+        renderChart();
+      });
+
+      function toggleFullscreen() {
+        isChartFullscreen = !isChartFullscreen;
+        chartCard.classList.toggle("is-fullscreen", isChartFullscreen);
+        fullscreenBtn.classList.toggle("active", isChartFullscreen);
+        fullscreenBtn.textContent = isChartFullscreen ? "✕ 退出全螢幕" : "⛶ 全螢幕打橫";
+        if (isChartFullscreen) {
+          try {
+            if (chartCard.requestFullscreen) {
+              chartCard.requestFullscreen().then(() => {
+                if (screen.orientation && screen.orientation.lock) {
+                  screen.orientation.lock("landscape").catch(() => {});
+                }
+              }).catch(() => {});
+            }
+          } catch (e) {}
+        } else {
+          chartCard.classList.remove("rotated-landscape");
+          try {
+            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+          } catch (e) {}
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          } catch (e) {}
+        }
+        setTimeout(renderChart, 80);
+      }
+
+      fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isChartFullscreen) {
+          toggleFullscreen();
+        }
+      });
+
+      // Mouse wheel zoom
+      chartWrap.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) < 4) return;
+        e.preventDefault();
+        const rect = chartWrap.getBoundingClientRect();
+        const anchor = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const factor = e.deltaY < 0 ? 1.25 : 0.8;
+        setZoom(chartZoom * factor, anchor);
+      }, { passive: false });
+
+      function getChartAxisCoord(clientX, clientY) {
+        const rotated = chartCard.classList.contains("rotated-landscape");
+        return rotated ? clientY : clientX;
+      }
+
+      function getChartAxisSpan() {
+        const rect = chartWrap.getBoundingClientRect();
+        const rotated = chartCard.classList.contains("rotated-landscape");
+        return Math.max(1, rotated ? rect.height : rect.width);
+      }
+
+      function getChartAxisAnchor(clientX, clientY) {
+        const rect = chartWrap.getBoundingClientRect();
+        const rotated = chartCard.classList.contains("rotated-landscape");
+        const raw = rotated
+          ? (clientY - rect.top) / Math.max(1, rect.height)
+          : (clientX - rect.left) / Math.max(1, rect.width);
+        return Math.max(0, Math.min(1, raw));
+      }
+
+      // Drag / Swipe to pan when zoomed in (supports normal & rotated landscape)
+      let dragState = null;
+      let pinchState = null;
+
+      chartWrap.addEventListener("pointerdown", (e) => {
+        if (pinchState || chartZoom <= 1) return;
+        if (e.target.closest(".chart-node")) return;
+        dragState = {
+          startCoord: getChartAxisCoord(e.clientX, e.clientY),
+          startPan: chartPanRatio,
+          moved: false
+        };
+        chartWrap.classList.add("is-panning");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragState || pinchState) return;
+        const coord = getChartAxisCoord(e.clientX, e.clientY);
+        const dx = coord - dragState.startCoord;
+        if (Math.abs(dx) > 4) dragState.moved = true;
+        const span = getChartAxisSpan();
+        const visibleRatio = 1 / chartZoom;
+        const deltaRatio = -(dx / span) * visibleRatio;
+        chartPanRatio = Math.max(0, Math.min(1 - visibleRatio, dragState.startPan + deltaRatio));
+        renderChart();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!dragState) return;
+        dragState = null;
+        chartWrap.classList.remove("is-panning");
+      });
+
+      // Direct finger pinch-to-zoom for Android (with midpoint anchor)
+      chartWrap.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 2) {
+          dragState = null;
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+          const midX = (t0.clientX + t1.clientX) / 2;
+          const midY = (t0.clientY + t1.clientY) / 2;
+          pinchState = {
+            startDist: Math.max(10, dist),
+            startZoom: chartZoom,
+            anchor: getChartAxisAnchor(midX, midY)
+          };
+        }
+      }, { passive: false });
+
+      chartWrap.addEventListener("touchmove", (e) => {
+        if (pinchState && e.touches && e.touches.length === 2) {
+          e.preventDefault();
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+          const nextZoom = pinchState.startZoom * (dist / pinchState.startDist);
+          setZoom(nextZoom, pinchState.anchor);
+        }
+      }, { passive: false });
+
+      chartWrap.addEventListener("touchend", (e) => {
+        if (!e.touches || e.touches.length < 2) {
+          pinchState = null;
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        renderChart();
+      });
+
+      // Render History List (newest first)
+      function renderHistory() {
+        const sortedDesc = sortRecordsChronologically(records).reverse();
+        if (sortedDesc.length === 0) {
+          historyList.innerHTML = `<div class="empty-state">暫時未有記錄，快啲喺上面寫低今日嘅快樂指數啦！🌈</div>`;
+          return;
+        }
+
+        historyList.innerHTML = sortedDesc.map(r => {
+          const score = calcWeightedScore(r);
+          return `
+            <article class="history-item" data-id="${escapeHtml(r.id)}">
+              <div class="history-top">
+                <div class="history-date">
+                  <span>📅 ${escapeHtml(r.date)}</span>
+                  ${r.isSample ? '<span class="sample-tag">範例</span>' : ""}
+                </div>
+                <span class="history-score-badge">${score.toFixed(1)} 分</span>
+              </div>
+              <div class="history-subscores">
+                <span class="sub-pill" style="background:#f5f3ff;color:#6d28d9;">過去(20%): ${r.past}</span>
+                <span class="sub-pill" style="background:#ecfdf5;color:#047857;">現在(30%): ${r.present}</span>
+                <span class="sub-pill" style="background:#eff6ff;color:#0369a1;">短期(25%): ${r.short}</span>
+                <span class="sub-pill" style="background:#fff1f2;color:#be185d;">中長期(25%): ${r.long}</span>
+              </div>
+              ${r.note ? `<div class="history-note">${escapeHtml(r.note)}</div>` : ""}
+              <div class="history-actions">
+                <button type="button" class="btn btn-sky edit-btn" data-id="${escapeHtml(r.id)}">✏️ 編輯</button>
+                <button type="button" class="btn btn-danger-soft delete-btn" data-id="${escapeHtml(r.id)}">🗑️ 刪除</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      historyList.addEventListener("click", (e) => {
+        const editBtn = e.target.closest(".edit-btn");
+        if (editBtn) {
+          const id = editBtn.getAttribute("data-id");
+          const rec = records.find(r => r.id === id);
+          if (!rec) return;
+          editingId = rec.id;
+          entryDate.value = rec.date;
+          fields[0].range.value = fields[0].num.value = rec.past;
+          fields[1].range.value = fields[1].num.value = rec.present;
+          fields[2].range.value = fields[2].num.value = rec.short;
+          fields[3].range.value = fields[3].num.value = rec.long;
+          entryNote.value = rec.note || "";
+          formHeading.textContent = "✏️ 編輯快樂記錄 (" + rec.date + ")";
+          submitBtn.textContent = "💾 更新記錄";
+          cancelEditBtn.style.display = "inline-flex";
+          updateLivePreview();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const delBtn = e.target.closest(".delete-btn");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-id");
+          const rec = records.find(r => r.id === id);
+          if (!rec) return;
+          openConfirmModal("刪除記錄", `確定要刪除「${rec.date}」呢筆快樂記錄嗎？`, () => {
+            records = records.filter(r => r.id !== id);
+            if (editingId === id) resetForm();
+            if (selectedChartId === id) selectedChartId = null;
+            safeSave();
+            renderAll();
+            showToast("🗑️ 已刪除記錄");
+          });
+        }
+      });
+
+      // Modal helpers
+      function openConfirmModal(title, msg, onConfirm) {
+        modalTitle.textContent = title;
+        modalMessage.textContent = msg;
+        pendingModalAction = onConfirm;
+        confirmModal.classList.add("open");
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove("open");
+        pendingModalAction = null;
+      }
+
+      modalCancelBtn.addEventListener("click", closeConfirmModal);
+      confirmModal.addEventListener("click", (e) => {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+      modalConfirmBtn.addEventListener("click", () => {
+        if (pendingModalAction) pendingModalAction();
+        closeConfirmModal();
+      });
+
+      // Backup Export / Import / Sample / Clear
+      exportJsonBtn.addEventListener("click", () => {
+        if (records.length === 0) {
+          showToast("暫時未有資料可以匯出");
+          return;
+        }
+        const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `happiness_backup_${getLocalTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("📥 已下載 JSON 備份檔案");
+      });
+
+      importJsonBtn.addEventListener("click", () => {
+        importFileInput.value = "";
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed)) throw new Error("格式不正確");
+            const valid = parsed.filter(item => item && typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date))
+              .map(item => ({
+                id: item.id || ("imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+                date: item.date,
+                past: clampScore(item.past),
+                present: clampScore(item.present),
+                short: clampScore(item.short),
+                long: clampScore(item.long),
+                note: typeof item.note === "string" ? item.note : "",
+                isSample: Boolean(item.isSample)
+              }));
+            records = valid;
+            safeSave();
+            renderAll();
+            showToast(`✅ 成功匯入 ${valid.length} 筆記錄`);
+          } catch (err) {
+            showToast("❌ 匯入失敗：請確認係有效嘅 JSON 備份檔");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      loadSampleBtn.addEventListener("click", () => {
+        openConfirmModal("載入跨年度範例", "會加入 2024–2026 年嘅範例記錄俾你睇下折線圖效果（唔會刪除你現有記錄），確定嗎？", () => {
+          const existingIds = new Set(records.map(r => r.id));
+          SAMPLE_RECORDS.forEach(s => {
+            if (!existingIds.has(s.id)) records.push({ ...s });
+          });
+          safeSave();
+          renderAll();
+          showToast("✨ 已載入跨年度範例");
+        });
+      });
+
+      clearAllBtn.addEventListener("click", () => {
+        if (records.length === 0) {
+          showToast("已經係空白狀態喇");
+          return;
+        }
+        openConfirmModal("清空全部記錄", "確定要刪除所有快樂指數記錄嗎？此操作無法復原（建議先匯出備份）。", () => {
+          records = [];
+          selectedChartId = null;
+          resetForm();
+          safeSave();
+          renderAll();
+          showToast("🧹 已清空全部記錄");
+        });
+      });
+
+      // Simple joyful confetti animation
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#ff6b6b", "#ffb703", "#10b981", "#0ea5e9", "#8b5cf6", "#ec4899"];
+        const pieces = Array.from({ length: 55 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 60,
+          r: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        }));
+
+        let frame = 0;
+        function step() {
+          frame++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.08;
+            if (frame > 45) p.alpha -= 0.025;
+            if (p.alpha > 0 && p.y < canvas.height + 20) {
+              alive = true;
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+          ctx.globalAlpha = 1;
+          if (alive && frame < 110) {
+            requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderAll() {
+        renderStats();
+        renderChart();
+        renderHistory();
+      }
+
+      // Init
+      dailyQuoteText.textContent = UPLIFTING_QUOTES[Math.floor(Math.random() * UPLIFTING_QUOTES.length)];
+      safeLoad();
+      entryDate.value = getLocalTodayStr();
+      updateLivePreview();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
